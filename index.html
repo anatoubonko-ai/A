@@ -3,80 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d16">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Pheno Quizz : un quiz de mathématiques, de sciences et de culture générale.">
   <title>Pheno Quizz</title>
   <style>
     :root {
-      --fond: #090d16;
-      --carte: #131b2e;
-      --carte-2: #1c2742;
-      --texte: #f8fafc;
-      --texte-doux: #94a3b8;
-      --accent: #00d2ff;
-      --accent-2: #3a7bd5;
-      --succes: #22c55e;
-      --succes-fond: #14532d;
-      --erreur: #ef4444;
-      --erreur-fond: #7f1d1d;
-      --alerte: #f59e0b;
+      --fond: #ffffff; --fond-degrade: #fff1f2; --carte: #ffffff; --carte-2: #fff5f5;
+      --texte: #111827; --texte-doux: #4b5563; --rouge: #ff1e27; --rouge-fonce: #c81018;
+      --rouge-clair: #ffe4e6; --succes: #16a34a; --succes-fond: #dcfce7;
+      --erreur: #dc2626; --erreur-fond: #fee2e2; --alerte: #ea580c;
     }
-
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #172a4f 0%, var(--fond) 70%);
+      background: radial-gradient(circle at top, var(--rouge-clair) 0%, var(--fond-degrade) 45%, var(--fond) 100%);
       color: var(--texte); display: flex; justify-content: center; align-items: center;
       min-height: 100vh; margin: 0; padding: 16px;
     }
     .conteneur {
-      background-color: var(--carte); width: 100%; max-width: 520px; padding: 26px;
-      border-radius: 22px; box-shadow: 0 22px 50px rgba(0, 0, 0, .55);
-      border: 1px solid rgba(56, 189, 248, .18);
+      background: var(--carte); width: 100%; max-width: 520px; padding: 26px; border-radius: 22px;
+      box-shadow: 0 20px 45px rgba(255, 30, 39, .16); border: 2px solid rgba(255, 30, 39, .22);
     }
     .logo-badge {
-      display: inline-block; background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #061326; font-weight: 800; font-size: .78rem; letter-spacing: 1px;
-      padding: 4px 12px; border-radius: 999px; text-transform: uppercase; margin-bottom: 10px;
+      display: inline-block; background: linear-gradient(90deg, var(--rouge), var(--rouge-fonce));
+      color: #fff; font-weight: 800; font-size: .78rem; letter-spacing: 1px; padding: 5px 13px;
+      border-radius: 999px; text-transform: uppercase; margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(255, 30, 39, .28);
     }
-    h1 { font-size: 1.7rem; margin: 0 0 8px; color: var(--texte); }
+    h1 { font-size: 1.7rem; margin: 0 0 8px; color: var(--rouge); }
     .sous-titre { color: var(--texte-doux); font-size: .96rem; line-height: 1.5; margin: 0 0 20px; }
     .champ-groupe { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; text-align: left; }
-    label { font-size: .88rem; color: #cbd5e1; font-weight: 600; }
+    label { font-size: .88rem; color: var(--texte); font-weight: 700; }
     input, select {
-      background-color: var(--carte-2); color: var(--texte); border: 1px solid rgba(148, 163, 184, .25);
-      padding: 12px 14px; border-radius: 12px; font-size: 1rem; width: 100%;
+      background: #fff; color: var(--texte); border: 2px solid #fecdd3; padding: 12px 14px;
+      border-radius: 12px; font-size: 1rem; width: 100%; transition: border-color .2s, box-shadow .2s;
     }
-    input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .message-erreur { color: #fca5a5; font-size: .88rem; margin: 0 0 12px; }
+    input:focus, select:focus { border-color: var(--rouge); box-shadow: 0 0 0 3px rgba(255, 30, 39, .14); outline: none; }
+    button:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
+    .message-erreur { color: var(--rouge-fonce); background: var(--erreur-fond); border: 1px solid #fca5a5; padding: 8px 12px; border-radius: 10px; font-size: .88rem; font-weight: 600; margin: 0 0 12px; }
     .carte-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
-    .stat-item { background-color: var(--carte-2); padding: 12px 8px; border-radius: 14px; text-align: center; border: 1px solid rgba(148, 163, 184, .12); }
-    .stat-valeur { font-size: 1.15rem; font-weight: 800; color: var(--accent); overflow-wrap: anywhere; }
-    .stat-label { font-size: .78rem; color: var(--texte-doux); margin-top: 2px; }
-    .barre-fond { width: 100%; height: 8px; background-color: var(--carte-2); border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
-    .barre-remplissage { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #818cf8); transition: width .3s ease; }
-    .entete-jeu { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .9rem; color: var(--texte-doux); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(148, 163, 184, .15); }
-    .badge-theme { display: inline-block; font-size: .78rem; color: var(--accent); background-color: rgba(0, 210, 255, .12); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; font-weight: 600; }
-    .chrono { background-color: var(--carte-2); color: var(--texte); padding: 4px 10px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
-    .chrono.urgent { color: var(--alerte); border: 1px solid var(--alerte); }
-    .question-texte { font-size: 1.15rem; font-weight: 600; line-height: 1.45; margin-bottom: 16px; min-height: 54px; }
+    .stat-item { background: #fff; padding: 12px 8px; border-radius: 14px; text-align: center; border: 2px solid #fecdd3; box-shadow: 0 4px 12px rgba(255, 30, 39, .06); }
+    .stat-valeur { font-size: 1.15rem; font-weight: 800; color: var(--rouge); overflow-wrap: anywhere; }
+    .stat-label { font-size: .78rem; color: var(--texte-doux); margin-top: 2px; font-weight: 600; }
+    .barre-fond { width: 100%; height: 9px; background: #ffe4e6; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .barre-remplissage { height: 100%; width: 0; background: linear-gradient(90deg, var(--rouge), #ff5c62); transition: width .3s ease; }
+    .entete-jeu { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .9rem; color: var(--texte-doux); font-weight: 600; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #ffe4e6; }
+    .badge-theme { display: inline-block; font-size: .78rem; color: var(--rouge-fonce); background: var(--rouge-clair); border: 1px solid #fda4af; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; font-weight: 700; }
+    .chrono { background: var(--carte-2); color: var(--rouge-fonce); border: 1px solid #fda4af; padding: 4px 10px; border-radius: 999px; font-weight: 800; white-space: nowrap; }
+    .chrono.urgent { background: var(--rouge); color: #fff; border-color: var(--rouge); }
+    .question-texte { font-size: 1.15rem; font-weight: 700; line-height: 1.45; color: var(--texte); margin-bottom: 16px; min-height: 54px; }
     .choix-liste { display: flex; flex-direction: column; gap: 10px; }
-    button.choix-btn {
-      background-color: var(--carte-2); color: var(--texte); border: 2px solid transparent;
-      padding: 13px 15px; border-radius: 12px; font-size: .98rem; cursor: pointer;
-      text-align: left; line-height: 1.4; transition: background-color .2s, transform .1s;
-    }
-    button.choix-btn:hover:not(:disabled) { background-color: #263557; transform: translateY(-1px); }
+    button.choix-btn { background: #fff; color: var(--texte); border: 2px solid #fecdd3; padding: 13px 15px; border-radius: 12px; font-size: .98rem; font-weight: 600; cursor: pointer; text-align: left; line-height: 1.4; transition: background-color .2s, border-color .2s, transform .1s; }
+    button.choix-btn:hover:not(:disabled) { background: var(--carte-2); border-color: var(--rouge); transform: translateY(-1px); }
     button.choix-btn:disabled { cursor: default; opacity: .96; }
-    button.choix-btn.correct { background-color: var(--succes-fond); border-color: var(--succes); }
-    button.choix-btn.incorrect { background-color: var(--erreur-fond); border-color: var(--erreur); }
-    .explication { margin-top: 14px; padding: 12px; border-radius: 12px; background-color: var(--carte-2); border-left: 4px solid var(--accent); font-size: .92rem; line-height: 1.4; color: #e2e8f0; }
-    .btn-principal {
-      margin-top: 18px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #061326;
-      border: 0; padding: 13px 20px; border-radius: 12px; font-size: 1rem; font-weight: 700;
-      cursor: pointer; width: 100%;
-    }
-    .btn-principal:hover { opacity: .94; }
-    .btn-secondaire { margin-top: 10px; background: transparent; color: var(--texte-doux); border: 1px solid rgba(148, 163, 184, .25); padding: 10px 16px; border-radius: 12px; font-size: .9rem; cursor: pointer; width: 100%; }
+    button.choix-btn.correct { background: var(--succes-fond); border-color: var(--succes); color: #14532d; }
+    button.choix-btn.incorrect { background: var(--erreur-fond); border-color: var(--erreur); color: #7f1d1d; }
+    .explication { margin-top: 14px; padding: 12px; border-radius: 12px; background: var(--carte-2); border-left: 4px solid var(--rouge); font-size: .92rem; line-height: 1.4; color: var(--texte); }
+    .btn-principal { margin-top: 18px; background: linear-gradient(90deg, var(--rouge), var(--rouge-fonce)); color: #fff; border: 0; padding: 13px 20px; border-radius: 12px; font-size: 1rem; font-weight: 800; cursor: pointer; width: 100%; box-shadow: 0 8px 18px rgba(255, 30, 39, .25); transition: transform .12s, opacity .2s; }
+    .btn-principal:hover { opacity: .95; transform: translateY(-1px); }
+    .btn-secondaire { margin-top: 10px; background: #fff; color: var(--rouge-fonce); border: 2px solid #fecdd3; padding: 10px 16px; border-radius: 12px; font-size: .9rem; font-weight: 700; cursor: pointer; width: 100%; transition: background-color .2s, border-color .2s; }
+    .btn-secondaire:hover { background: var(--carte-2); border-color: var(--rouge); }
     .masque { display: none !important; }
     @media (max-width: 420px) { .conteneur { padding: 20px; } .entete-jeu { font-size: .8rem; } .carte-stats { gap: 6px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
@@ -87,79 +72,43 @@
     <section id="ecran-inscription" aria-labelledby="titre-inscription">
       <span class="logo-badge">Pheno Quizz</span>
       <h1 id="titre-inscription">Bienvenue dans Pheno Quizz</h1>
-      <p class="sous-titre">Crée ton profil sur cet appareil, sauvegarde tes points et défie plus de 2 200 questions.</p>
-      <div class="champ-groupe">
-        <label for="input-pseudo">Ton pseudo *</label>
-        <input type="text" id="input-pseudo" placeholder="Ex : PhenoBoss, Alex..." maxlength="20" autocomplete="nickname" required>
-      </div>
-      <div class="champ-groupe">
-        <label for="input-email">Ton e-mail ou identifiant *</label>
-        <input type="text" id="input-email" placeholder="Ex : joueur@phenoquizz.com" maxlength="100" autocomplete="username" required>
-      </div>
-      <div class="champ-groupe">
-        <label for="input-niveau">Ton niveau / domaine favori</label>
-        <select id="input-niveau">
-          <option value="Collège / Lycée">Collège / Lycée</option>
-          <option value="Sciences & Biologie">Sciences &amp; Biologie</option>
-          <option value="Mathématiques">Mathématiques</option>
-          <option value="Culture Générale">Culture Générale</option>
-        </select>
-      </div>
-      <p id="erreur-inscription" class="message-erreur masque" role="alert"></p>
-      <button class="btn-principal" type="button" onclick="validerInscription()">Créer mon profil et entrer</button>
+      <p class="sous-titre">Inscris-toi pour sauvegarder tes points, débloquer ton profil et défier plus de 2 200 questions.</p>
+      <div class="champ-groupe"><label for="input-pseudo">Ton pseudo *</label><input type="text" id="input-pseudo" placeholder="Ex : PhenoBoss, Alex..." maxlength="20" autocomplete="nickname"></div>
+      <div class="champ-groupe"><label for="input-email">Ton e-mail ou identifiant *</label><input type="text" id="input-email" placeholder="Ex : joueur@phenoquizz.com" maxlength="100" autocomplete="username"></div>
+      <div class="champ-groupe"><label for="input-niveau">Ton niveau / domaine favori</label><select id="input-niveau"><option value="Collège / Lycée">Collège / Lycée</option><option value="Sciences & Biologie">Sciences &amp; Biologie</option><option value="Mathématiques">Mathématiques</option><option value="Culture Générale">Culture Générale</option></select></div>
+      <div id="erreur-inscription" class="message-erreur masque" role="alert"></div>
+      <button class="btn-principal" type="button" onclick="validerInscription()">Créer mon compte et entrer</button>
     </section>
 
     <section id="ecran-accueil" class="masque" aria-labelledby="titre-bienvenue">
-      <span class="logo-badge">Pheno Quizz</span>
-      <h1 id="titre-bienvenue">Bienvenue dans Pheno Quizz !</h1>
-      <p id="info-profil" class="sous-titre"></p>
+      <span class="logo-badge">Pheno Quizz</span><h1 id="titre-bienvenue">Bienvenue dans Pheno Quizz !</h1><p id="info-profil" class="sous-titre"></p>
       <div class="carte-stats" aria-label="Statistiques du joueur">
         <div class="stat-item"><div id="stat-banque" class="stat-valeur">0</div><div class="stat-label">Questions dispo</div></div>
         <div class="stat-item"><div id="stat-record" class="stat-valeur">0/10</div><div class="stat-label">Meilleur score</div></div>
         <div class="stat-item"><div id="stat-points" class="stat-valeur">0</div><div class="stat-label">Points totaux</div></div>
       </div>
-      <div class="champ-groupe">
-        <label for="select-theme">Choisis ton mode de jeu :</label>
-        <select id="select-theme">
-          <option value="TOUS">Tous les thèmes mélangés (2 200+ questions)</option>
-          <option value="Mathématiques">Mathématiques</option>
-          <option value="Sciences & Biologie">Sciences &amp; Biologie</option>
-          <option value="Culture & Géographie">Culture &amp; Géographie</option>
-        </select>
-      </div>
+      <div class="champ-groupe"><label for="select-theme">Choisis ton mode de jeu :</label><select id="select-theme"><option value="TOUS">Tous les thèmes mélangés (2 200+ questions)</option><option value="Mathématiques">Mathématiques</option><option value="Sciences & Biologie">Sciences &amp; Biologie</option><option value="Culture & Géographie">Culture &amp; Géographie</option></select></div>
       <button class="btn-principal" type="button" onclick="lancerPartie()">Lancer une série de 10 questions</button>
       <button class="btn-secondaire" type="button" onclick="changerDeCompte()">Modifier mon inscription</button>
     </section>
 
     <section id="ecran-jeu" class="masque" aria-label="Partie de quiz">
-      <div class="barre-fond" role="progressbar" aria-label="Progression de la série" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progression">
-        <div id="barre-remplissage" class="barre-remplissage"></div>
-      </div>
-      <div class="entete-jeu">
-        <span id="compteur-q">Question 1 / 10</span>
-        <span id="score-partie">Score : 0</span>
-        <span id="chrono" class="chrono" role="timer" aria-live="off">15s</span>
-      </div>
-      <div id="badge-theme" class="badge-theme">Thème</div>
-      <div id="question-texte" class="question-texte" aria-live="polite">Chargement...</div>
-      <div id="choix-liste" class="choix-liste"></div>
-      <div id="explication" class="explication masque" role="status"></div>
+      <div class="barre-fond" id="progression" role="progressbar" aria-label="Progression de la série" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="barre-remplissage" class="barre-remplissage"></div></div>
+      <div class="entete-jeu"><span id="compteur-q">Question 1 / 10</span><span id="score-partie">Score : 0</span><span id="chrono" class="chrono" role="timer" aria-live="off">15s</span></div>
+      <div id="badge-theme" class="badge-theme">Thème</div><div id="question-texte" class="question-texte" aria-live="polite">Chargement...</div>
+      <div id="choix-liste" class="choix-liste"></div><div id="explication" class="explication masque" role="status"></div>
       <button id="btn-suivant" class="btn-principal masque" type="button" onclick="questionSuivante()">Question suivante</button>
     </section>
 
     <section id="ecran-fin" class="masque" aria-labelledby="titre-fin" aria-live="polite">
-      <span class="logo-badge">Résultat Pheno Quizz</span>
-      <h1 id="titre-fin">Partie terminée !</h1>
-      <p id="score-final-texte" class="sous-titre" style="font-size:1.2rem;color:#f8fafc"></p>
-      <p id="commentaire-fin" class="sous-titre"></p>
-      <button class="btn-principal" type="button" onclick="lancerPartie()">Rejouer une nouvelle série</button>
-      <button class="btn-secondaire" type="button" onclick="retourAccueil()">Retour à l'accueil</button>
+      <span class="logo-badge">Résultat Pheno Quizz</span><h1 id="titre-fin">Partie terminée !</h1>
+      <p id="score-final-texte" class="sous-titre" style="font-size:1.2rem;color:#111827;font-weight:700"></p><p id="commentaire-fin" class="sous-titre"></p>
+      <button class="btn-principal" type="button" onclick="lancerPartie()">Rejouer une nouvelle série</button><button class="btn-secondaire" type="button" onclick="retourAccueil()">Retour à l'accueil</button>
     </section>
   </main>
 
   <script>
     "use strict";
-
     const CLE_UTILISATEUR = "pheno_quizz_utilisateur_v1";
     const DUREE_PAR_QUESTION = 15;
     const QUESTIONS_PAR_MANCHE = 10;
@@ -170,7 +119,7 @@
       { theme: "Culture & Géographie", question: "Quelle est la capitale de l'Éthiopie ?", choix: ["Nairobi", "Addis-Abeba", "Asmara", "Khartoum"], bonneReponse: 1, explication: "Addis-Abeba est la capitale de l'Éthiopie." },
       { theme: "Culture & Géographie", question: "Quelle est la capitale du Nigeria ?", choix: ["Lagos", "Abuja", "Kano", "Ibadan"], bonneReponse: 1, explication: "Abuja est la capitale fédérale du Nigeria depuis 1991." },
       { theme: "Sciences & Biologie", question: "Quel tissu végétal transporte l'eau des racines vers les feuilles ?", choix: ["Le phloème", "Le xylème", "L'épiderme", "Le parenchyme"], bonneReponse: 1, explication: "Le xylème transporte la sève brute (eau et sels minéraux) vers les feuilles." },
-      { theme: "Sciences & Biologie", question: "Quel gaz se dégage lors de la réaction entre le vinaigre et le bicarbonate ?", choix: ["Le dioxygène", "Le dioxyde de carbone", "Le dihydrogène", "L'hélium"], bonneReponse: 1, explication: "L'acide acétique du vinaigre réagit avec le bicarbonate pour former du dioxyde de carbone (CO₂)." },
+      { theme: "Sciences & Biologie", question: "Quel gaz se dégage lors de la réaction entre le vinaigre et le bicarbonate ?", choix: ["Le dioxygène", "Le dioxyde de carbone", "Le dihydrogène", "L'hélium"], bonneReponse: 1, explication: "L'acide acétique du vinaigre réagit avec le bicarbonate pour former du CO₂." },
       { theme: "Sciences & Biologie", question: "Quelle est l'unité de base du vivant ?", choix: ["L'atome", "La molécule", "La cellule", "L'organe"], bonneReponse: 2, explication: "Tous les êtres vivants sont constitués d'une ou plusieurs cellules." },
       { theme: "Sciences & Biologie", question: "Quel organite cellulaire produit l'énergie (ATP) chez les eucaryotes ?", choix: ["Le ribosome", "La mitochondrie", "La vacuole", "Le lysosome"], bonneReponse: 1, explication: "La mitochondrie assure la respiration cellulaire et produit l'ATP." },
       { theme: "Sciences & Biologie", question: "Quel pigment donne leur couleur verte aux feuilles des plantes ?", choix: ["La mélanine", "La chlorophylle", "L'hémoglobine", "Le carotène"], bonneReponse: 1, explication: "La chlorophylle capte l'énergie lumineuse pour la photosynthèse." },
@@ -188,7 +137,8 @@
     }
 
     function creerChoix(reponse, distracteurs) {
-      const choix = [String(reponse)];
+      const correct = String(reponse);
+      const choix = [correct];
       for (const distracteur of distracteurs) {
         const valeur = String(distracteur);
         if (!choix.includes(valeur)) choix.push(valeur);
@@ -196,9 +146,8 @@
       }
       let decalage = 1;
       while (choix.length < 4) {
-        const valeur = `${reponse} (${decalage})`;
+        const valeur = `${correct} (variante ${decalage++})`;
         if (!choix.includes(valeur)) choix.push(valeur);
-        decalage += 1;
       }
       return melangerTableau(choix);
     }
@@ -210,53 +159,33 @@
 
     function construireBanqueQuestions() {
       const banque = [...baseQuestionsFixes];
-
       // 700 questions d'équations du premier degré.
-      for (let a = 2; a <= 11; a++) {
-        for (let x = 1; x <= 14; x++) {
-          for (let b = 1; b <= 5; b++) {
-            const c = a * x + b;
-            ajouterQuestion(banque, "Mathématiques", `Résous l'équation : ${a}x + ${b} = ${c}`, `x = ${x}`,
-              [`x = ${x + 1}`, `x = ${Math.max(0, x - 1)}`, `x = ${x + 2}`],
-              `${a}x = ${c} - ${b} = ${c - b}, donc x = ${c - b} / ${a} = ${x}.`);
-          }
-        }
+      for (let a = 2; a <= 11; a++) for (let x = 1; x <= 14; x++) for (let b = 1; b <= 5; b++) {
+        const c = a * x + b;
+        ajouterQuestion(banque, "Mathématiques", `Résous l'équation : ${a}x + ${b} = ${c}`, `x = ${x}`,
+          [`x = ${x + 1}`, `x = ${Math.max(0, x - 1)}`, `x = ${x + 2}`], `${a}x = ${c} - ${b} = ${c - b}, donc x = ${c - b} / ${a} = ${x}.`);
       }
-
-      // 300 calculs de carrés et 300 racines carrées.
+      // 300 carrés et 300 racines carrées.
       for (let n = 2; n <= 301; n++) {
         const carre = n * n;
-        ajouterQuestion(banque, "Mathématiques", `Combien vaut ${n}² (${n} au carré) ?`, carre,
-          [carre + n, carre - 1, (n + 1) * (n + 1)], `${n} × ${n} = ${carre}.`);
-        ajouterQuestion(banque, "Mathématiques", `Quelle est la racine carrée de ${carre} (√${carre}) ?`, n,
-          [n + 1, Math.max(1, n - 1), n + 2], `Car ${n} × ${n} = ${carre}.`);
+        ajouterQuestion(banque, "Mathématiques", `Combien vaut ${n}² (${n} au carré) ?`, carre, [carre + n, carre - 1, (n + 1) * (n + 1)], `${n} × ${n} = ${carre}.`);
+        ajouterQuestion(banque, "Mathématiques", `Quelle est la racine carrée de ${carre} (√${carre}) ?`, n, [n + 1, Math.max(1, n - 1), n + 2], `Car ${n} × ${n} = ${carre}.`);
       }
-
       // 500 calculs de pourcentages.
       const tauxListe = [5, 10, 15, 20, 25, 30, 40, 50, 75, 80];
-      for (let base = 20; base <= 1000; base += 20) {
-        for (const taux of tauxListe) {
-          const resultat = (base * taux) / 100;
-          ajouterQuestion(banque, "Mathématiques", `Combien font ${taux} % de ${base} ?`, resultat,
-            [resultat + 5, Math.max(1, resultat - 5), resultat * 2, resultat + 10],
-            `(${base} × ${taux}) / 100 = ${resultat}.`);
-        }
+      for (let base = 20; base <= 1000; base += 20) for (const taux of tauxListe) {
+        const resultat = base * taux / 100;
+        ajouterQuestion(banque, "Mathématiques", `Combien font ${taux} % de ${base} ?`, resultat,
+          [resultat + 5, Math.max(1, resultat - 5), resultat * 2, resultat + 10], `(${base} × ${taux}) / 100 = ${resultat}.`);
       }
-
       // 450 questions de conversions et de physique.
       for (let v = 1; v <= 150; v++) {
         const metres = v * 1000;
-        ajouterQuestion(banque, "Sciences & Biologie", `Convertis ${v} km en mètres :`, `${metres} m`,
-          [`${v * 100} m`, `${v * 10} m`, `${v * 10000} m`], `1 km = 1 000 m, donc ${v} km = ${metres} m.`);
-
+        ajouterQuestion(banque, "Sciences & Biologie", `Convertis ${v} km en mètres :`, `${metres} m`, [`${v * 100} m`, `${v * 10} m`, `${v * 10000} m`], `1 km = 1 000 m, donc ${v} km = ${metres} m.`);
         const distance = v * 2;
-        ajouterQuestion(banque, "Sciences & Biologie", `Un véhicule parcourt ${distance} km en 2 heures. Quelle est sa vitesse moyenne ?`, `${v} km/h`,
-          [`${distance} km/h`, `${v + 10} km/h`, `${Math.max(1, v - 5)} km/h`, `${v + 20} km/h`],
-          `Vitesse = distance / temps = ${distance} / 2 = ${v} km/h.`);
-
+        ajouterQuestion(banque, "Sciences & Biologie", `Un véhicule parcourt ${distance} km en 2 heures. Quelle est sa vitesse moyenne ?`, `${v} km/h`, [`${distance} km/h`, `${v + 10} km/h`, `${Math.max(1, v - 5)} km/h`, `${v + 20} km/h`], `Vitesse = distance / temps = ${distance} / 2 = ${v} km/h.`);
         const kelvin = v + 273;
-        ajouterQuestion(banque, "Sciences & Biologie", `À combien de kelvins correspond ${v} °C (approximation à l'unité) ?`, `${kelvin} K`,
-          [`${v + 100} K`, `${v + 200} K`, `${v + 373} K`], `T(K) ≈ T(°C) + 273, soit ${v} + 273 = ${kelvin} K.`);
+        ajouterQuestion(banque, "Sciences & Biologie", `À combien de kelvins correspond ${v} °C (approximation à l'unité) ?`, `${kelvin} K`, [`${v + 100} K`, `${v + 200} K`, `${v + 373} K`], `T(K) ≈ T(°C) + 273, soit ${v} + 273 = ${kelvin} K.`);
       }
       return banque;
     }
@@ -268,7 +197,6 @@
     let tempsRestant = DUREE_PAR_QUESTION;
     let timerId = null;
     let reponseVerrouillee = false;
-
     const ecrans = ["ecran-inscription", "ecran-accueil", "ecran-jeu", "ecran-fin"];
     const el = (id) => document.getElementById(id);
 
@@ -279,24 +207,17 @@
         const user = JSON.parse(brut);
         if (!user || typeof user !== "object" || typeof user.pseudo !== "string") return null;
         return {
-          pseudo: user.pseudo.slice(0, 20),
-          email: typeof user.email === "string" ? user.email.slice(0, 100) : "",
-          niveau: typeof user.niveau === "string" ? user.niveau : "Collège / Lycée",
+          pseudo: user.pseudo.slice(0, 20), email: typeof user.email === "string" ? user.email.slice(0, 100) : "",
+          niveau: typeof user.niveau === "string" && user.niveau ? user.niveau : "Collège / Lycée",
           meilleurScore: Number.isFinite(user.meilleurScore) ? Math.max(0, user.meilleurScore) : 0,
           pointsTotaux: Number.isFinite(user.pointsTotaux) ? Math.max(0, user.pointsTotaux) : 0
         };
-      } catch {
-        return null;
-      }
+      } catch { return null; }
     }
 
     function sauverUtilisateur(user) {
-      try {
-        localStorage.setItem(CLE_UTILISATEUR, JSON.stringify(user));
-        return true;
-      } catch {
-        return false;
-      }
+      try { localStorage.setItem(CLE_UTILISATEUR, JSON.stringify(user)); return true; }
+      catch { return false; }
     }
 
     function afficherEcran(idActif) {
@@ -305,10 +226,7 @@
 
     function afficherAccueil() {
       const user = chargerUtilisateur();
-      if (!user) {
-        afficherEcran("ecran-inscription");
-        return;
-      }
+      if (!user) { afficherEcran("ecran-inscription"); return; }
       el("titre-bienvenue").textContent = `Bienvenue, ${user.pseudo} !`;
       el("info-profil").textContent = `${user.niveau} · Profil enregistré sur cet appareil`;
       el("stat-banque").textContent = BANQUE_COMPLETE.length.toLocaleString("fr-FR");
@@ -322,169 +240,93 @@
       const email = el("input-email").value.trim();
       const niveau = el("input-niveau").value;
       const erreur = el("erreur-inscription");
-      if (pseudo.length < 2) {
-        erreur.textContent = "Choisis un pseudo d'au moins 2 caractères.";
-        erreur.classList.remove("masque");
-        el("input-pseudo").focus();
-        return;
-      }
-      if (email.length < 4) {
-        erreur.textContent = "Entre un e-mail ou un identifiant d'au moins 4 caractères.";
-        erreur.classList.remove("masque");
-        el("input-email").focus();
-        return;
-      }
+      if (pseudo.length < 2) { erreur.textContent = "Choisis un pseudo d'au moins 2 caractères."; erreur.classList.remove("masque"); el("input-pseudo").focus(); return; }
+      if (email.length < 4) { erreur.textContent = "Entre un e-mail ou un identifiant d'au moins 4 caractères."; erreur.classList.remove("masque"); el("input-email").focus(); return; }
       const existant = chargerUtilisateur();
-      const utilisateur = {
-        pseudo, email, niveau,
-        meilleurScore: existant ? existant.meilleurScore : 0,
-        pointsTotaux: existant ? existant.pointsTotaux : 0
-      };
-      if (!sauverUtilisateur(utilisateur)) {
-        erreur.textContent = "Le stockage local est indisponible. Autorise le stockage du navigateur puis réessaie.";
-        erreur.classList.remove("masque");
-        return;
-      }
-      erreur.classList.add("masque");
-      afficherAccueil();
+      const utilisateur = { pseudo: pseudo.slice(0, 20), email: email.slice(0, 100), niveau, meilleurScore: existant?.meilleurScore || 0, pointsTotaux: existant?.pointsTotaux || 0 };
+      if (!sauverUtilisateur(utilisateur)) { erreur.textContent = "Le stockage du navigateur est indisponible. Autorise-le puis réessaie."; erreur.classList.remove("masque"); return; }
+      erreur.classList.add("masque"); afficherAccueil();
     }
 
     function changerDeCompte() {
       const user = chargerUtilisateur();
-      if (user) {
-        el("input-pseudo").value = user.pseudo;
-        el("input-email").value = user.email;
-        el("input-niveau").value = user.niveau;
-      }
-      el("erreur-inscription").classList.add("masque");
-      afficherEcran("ecran-inscription");
+      if (user) { el("input-pseudo").value = user.pseudo; el("input-email").value = user.email; el("input-niveau").value = user.niveau; }
+      el("erreur-inscription").classList.add("masque"); afficherEcran("ecran-inscription");
     }
 
     function lancerPartie() {
       clearInterval(timerId);
       const theme = el("select-theme").value;
-      const banqueFiltree = theme === "TOUS" ? BANQUE_COMPLETE : BANQUE_COMPLETE.filter((q) => q.theme === theme);
-      if (banqueFiltree.length < QUESTIONS_PAR_MANCHE) {
+      const banque = theme === "TOUS" ? BANQUE_COMPLETE : BANQUE_COMPLETE.filter((q) => q.theme === theme);
+      if (banque.length < QUESTIONS_PAR_MANCHE) {
         el("commentaire-fin").textContent = "Il n'y a pas assez de questions dans ce thème pour lancer une série.";
-        afficherEcran("ecran-fin");
-        return;
+        afficherEcran("ecran-fin"); return;
       }
-      questionsManche = melangerTableau(banqueFiltree).slice(0, QUESTIONS_PAR_MANCHE);
-      indexQuestion = 0;
-      scoreManche = 0;
-      el("score-partie").textContent = "Score : 0";
-      afficherEcran("ecran-jeu");
-      afficherQuestion();
+      questionsManche = melangerTableau(banque).slice(0, QUESTIONS_PAR_MANCHE);
+      indexQuestion = 0; scoreManche = 0; el("score-partie").textContent = "Score : 0";
+      afficherEcran("ecran-jeu"); afficherQuestion();
     }
 
     function afficherQuestion() {
-      clearInterval(timerId);
-      reponseVerrouillee = false;
-      const question = questionsManche[indexQuestion];
+      clearInterval(timerId); reponseVerrouillee = false;
+      const q = questionsManche[indexQuestion];
       el("compteur-q").textContent = `Question ${indexQuestion + 1} / ${questionsManche.length}`;
       el("score-partie").textContent = `Score : ${scoreManche}`;
-      el("question-texte").textContent = question.question;
-      el("badge-theme").textContent = question.theme;
-      el("barre-remplissage").style.width = `${(indexQuestion / questionsManche.length) * 100}%`;
+      el("question-texte").textContent = q.question; el("badge-theme").textContent = q.theme;
+      el("barre-remplissage").style.width = `${indexQuestion / questionsManche.length * 100}%`;
       el("progression").setAttribute("aria-valuemax", String(questionsManche.length));
       el("progression").setAttribute("aria-valuenow", String(indexQuestion));
-      el("choix-liste").replaceChildren();
-      el("explication").textContent = "";
-      el("explication").classList.add("masque");
-      el("btn-suivant").classList.add("masque");
+      el("choix-liste").replaceChildren(); el("explication").textContent = "";
+      el("explication").classList.add("masque"); el("btn-suivant").classList.add("masque");
       el("btn-suivant").textContent = indexQuestion === questionsManche.length - 1 ? "Voir mon résultat" : "Question suivante";
-
-      question.choix.forEach((choix, index) => {
-        const bouton = document.createElement("button");
-        bouton.type = "button";
-        bouton.className = "choix-btn";
-        bouton.textContent = choix;
-        bouton.addEventListener("click", () => verifierReponse(index));
-        el("choix-liste").appendChild(bouton);
+      q.choix.forEach((choix, index) => {
+        const bouton = document.createElement("button"); bouton.type = "button"; bouton.className = "choix-btn";
+        bouton.textContent = choix; bouton.addEventListener("click", () => verifierReponse(index)); el("choix-liste").appendChild(bouton);
       });
-
-      tempsRestant = DUREE_PAR_QUESTION;
-      mettreAJourChrono();
-      timerId = setInterval(() => {
-        tempsRestant -= 1;
-        mettreAJourChrono();
-        if (tempsRestant <= 0) terminerTemps();
-      }, 1000);
+      tempsRestant = DUREE_PAR_QUESTION; mettreAJourChrono();
+      timerId = setInterval(() => { tempsRestant -= 1; mettreAJourChrono(); if (tempsRestant <= 0) terminerTemps(); }, 1000);
     }
 
-    function mettreAJourChrono() {
-      el("chrono").textContent = `${tempsRestant}s`;
-      el("chrono").classList.toggle("urgent", tempsRestant <= 5);
-    }
+    function mettreAJourChrono() { el("chrono").textContent = `${tempsRestant}s`; el("chrono").classList.toggle("urgent", tempsRestant <= 5); }
 
     function verrouillerReponse(indexChoisi, tempsEcoule = false) {
       if (reponseVerrouillee) return;
-      reponseVerrouillee = true;
-      clearInterval(timerId);
-      const question = questionsManche[indexQuestion];
-      const boutons = el("choix-liste").querySelectorAll(".choix-btn");
-      boutons.forEach((bouton, index) => {
+      reponseVerrouillee = true; clearInterval(timerId);
+      const q = questionsManche[indexQuestion];
+      el("choix-liste").querySelectorAll(".choix-btn").forEach((bouton, index) => {
         bouton.disabled = true;
-        if (index === question.bonneReponse) bouton.classList.add("correct");
-        if (!tempsEcoule && index === indexChoisi && index !== question.bonneReponse) bouton.classList.add("incorrect");
+        if (index === q.bonneReponse) bouton.classList.add("correct");
+        if (!tempsEcoule && index === indexChoisi && index !== q.bonneReponse) bouton.classList.add("incorrect");
       });
-      const correcte = !tempsEcoule && indexChoisi === question.bonneReponse;
-      if (correcte) {
-        scoreManche += 1;
-        el("score-partie").textContent = `Score : ${scoreManche}`;
-      }
+      const correcte = !tempsEcoule && indexChoisi === q.bonneReponse;
+      if (correcte) { scoreManche += 1; el("score-partie").textContent = `Score : ${scoreManche}`; }
       const prefixe = tempsEcoule ? "Temps écoulé !" : correcte ? "Bonne réponse !" : "Pas tout à fait.";
-      el("explication").textContent = `${prefixe} ${question.explication}`;
-      el("explication").classList.remove("masque");
-      el("btn-suivant").classList.remove("masque");
-      el("btn-suivant").focus();
+      el("explication").textContent = `${prefixe} ${q.explication}`;
+      el("explication").classList.remove("masque"); el("btn-suivant").classList.remove("masque"); el("btn-suivant").focus();
     }
 
-    function verifierReponse(indexChoisi) { verrouillerReponse(indexChoisi); }
-
-    function terminerTemps() {
-      tempsRestant = 0;
-      mettreAJourChrono();
-      verrouillerReponse(-1, true);
-    }
+    function verifierReponse(index) { verrouillerReponse(index); }
+    function terminerTemps() { tempsRestant = 0; mettreAJourChrono(); verrouillerReponse(-1, true); }
 
     function questionSuivante() {
       if (!reponseVerrouillee) return;
-      if (indexQuestion < questionsManche.length - 1) {
-        indexQuestion += 1;
-        afficherQuestion();
-      } else {
-        terminerPartie();
-      }
+      if (indexQuestion < questionsManche.length - 1) { indexQuestion += 1; afficherQuestion(); }
+      else terminerPartie();
     }
 
     function terminerPartie() {
       clearInterval(timerId);
       const user = chargerUtilisateur();
-      if (user) {
-        user.pointsTotaux += scoreManche;
-        user.meilleurScore = Math.max(user.meilleurScore, scoreManche);
-        sauverUtilisateur(user);
-      }
+      if (user) { user.pointsTotaux += scoreManche; user.meilleurScore = Math.max(user.meilleurScore, scoreManche); sauverUtilisateur(user); }
       el("barre-remplissage").style.width = "100%";
       el("progression").setAttribute("aria-valuenow", String(questionsManche.length));
       el("score-final-texte").textContent = `Ton score : ${scoreManche} / ${questionsManche.length}`;
-      el("commentaire-fin").textContent = scoreManche === questionsManche.length
-        ? "Incroyable, sans faute ! Tu maîtrises le sujet."
-        : scoreManche >= 7
-          ? "Excellent résultat, continue comme ça !"
-          : scoreManche >= 4
-            ? "Bien joué ! Encore un peu d'entraînement et tu progresseras."
-            : "Bien essayé ! Rejoue pour améliorer ton score.";
+      el("commentaire-fin").textContent = scoreManche === questionsManche.length ? "Incroyable, sans faute ! Tu maîtrises le sujet." : scoreManche >= 7 ? "Excellent résultat, continue comme ça !" : scoreManche >= 4 ? "Bien joué ! Encore un peu d'entraînement et tu progresseras." : "Bien essayé ! Rejoue pour améliorer ton score.";
       afficherEcran("ecran-fin");
     }
 
-    function retourAccueil() {
-      clearInterval(timerId);
-      afficherAccueil();
-    }
-
-    // Les données de profil et les scores sont enregistrés uniquement dans ce navigateur.
+    function retourAccueil() { clearInterval(timerId); afficherAccueil(); }
+    // Le profil et les scores sont enregistrés uniquement dans le stockage local du navigateur.
     afficherAccueil();
   </script>
 </body>
