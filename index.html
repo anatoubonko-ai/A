@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1120">
+  <title>Quiz Défi &amp; Savoirs</title>
+  <style>
+    :root {
+      --fond: #0b1120;
+      --carte: #151e32;
+      --carte-secondaire: #1e293b;
+      --texte: #f8fafc;
+      --texte-doux: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --succes: #22c55e;
+      --succes-fond: #14532d;
+      --erreur: #ef4444;
+      --erreur-fond: #7f1d1d;
+      --alerte: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172554 0%, var(--fond) 65%);
+      color: var(--texte);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+
+    .boite-appli {
+      background-color: var(--carte);
+      width: 100%;
+      max-width: 500px;
+      padding: 26px;
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      margin: 0 0 10px;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .sous-titre {
+      color: var(--texte-doux);
+      text-align: center;
+      line-height: 1.5;
+      margin: 0 0 20px;
+    }
+
+    .badge-record {
+      background-color: var(--carte-secondaire);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent-hover);
+      padding: 10px 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .barre-progression-fond {
+      width: 100%;
+      height: 8px;
+      background-color: var(--carte-secondaire);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .barre-progression {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      transition: width 0.35s ease;
+    }
+
+    .infos-partie {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--texte-doux);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .chronometre {
+      background-color: var(--carte-secondaire);
+      color: var(--texte);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .chronometre.urgent {
+      color: var(--alerte);
+      border: 1px solid var(--alerte);
+    }
+
+    .texte-question {
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 18px;
+      min-height: 56px;
+    }
+
+    .liste-choix {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    button.bouton-choix {
+      background-color: var(--carte-secondaire);
+      color: var(--texte);
+      border: 2px solid transparent;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    button.bouton-choix:hover:not(:disabled) {
+      background-color: #283548;
+      transform: translateY(-1px);
+    }
+
+    button.bouton-choix:focus-visible,
+    .bouton-principal:focus-visible {
+      outline: 3px solid var(--accent-hover);
+      outline-offset: 3px;
+    }
+
+    button.bouton-choix.correct {
+      background-color: var(--succes-fond);
+      border-color: var(--succes);
+    }
+
+    button.bouton-choix.incorrect {
+      background-color: var(--erreur-fond);
+      border-color: var(--erreur);
+    }
+
+    button.bouton-choix:disabled {
+      cursor: default;
+      opacity: 0.95;
+    }
+
+    .boite-explication {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: var(--carte-secondaire);
+      border-left: 4px solid var(--accent);
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .bouton-principal {
+      margin-top: 20px;
+      background-color: var(--accent);
+      color: #082f49;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .bouton-principal:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .score-final {
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 18px 0 8px;
+    }
+
+    .message-resultat {
+      text-align: center;
+      color: var(--texte-doux);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .masque {
+      display: none;
+    }
+
+    @media (max-width: 420px) {
+      .boite-appli { padding: 20px; }
+      .infos-partie { font-size: 0.82rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="boite-appli">
+    <section id="ecran-accueil" aria-labelledby="titre-accueil">
+      <h1 id="titre-accueil">Quiz Défi &amp; Savoirs</h1>
+      <p class="sous-titre">
+        Réponds avant la fin du chronomètre, découvre l'explication et bats ton record !
+      </p>
+      <div id="meilleur-score-accueil" class="badge-record" aria-live="polite">
+        Meilleur score : 0 point
+      </div>
+      <button class="bouton-principal" type="button" onclick="demarrerQuiz()">Commencer la partie</button>
+    </section>
+
+    <section id="ecran-jeu" class="masque" aria-label="Partie de quiz">
+      <div
+        class="barre-progression-fond"
+        role="progressbar"
+        aria-label="Progression du quiz"
+        aria-valuemin="0"
+        aria-valuemax="5"
+        aria-valuenow="0"
+        id="progression-accessible"
+      >
+        <div id="barre-progression" class="barre-progression"></div>
+      </div>
+
+      <div class="infos-partie">
+        <span id="compteur-question">Question 1 / 5</span>
+        <span id="affichage-score">Score : 0</span>
+        <span id="chronometre" class="chronometre" role="timer" aria-live="off">15s</span>
+      </div>
+
+      <div id="texte-question" class="texte-question" aria-live="polite">Chargement...</div>
+      <div id="conteneur-choix" class="liste-choix"></div>
+      <div id="boite-explication" class="boite-explication masque" role="status"></div>
+
+      <button id="bouton-suivant" class="bouton-principal masque" type="button" onclick="questionSuivante()">
+        Question suivante
+      </button>
+    </section>
+
+    <section id="ecran-fin" class="masque" aria-labelledby="titre-fin" aria-live="polite">
+      <h1 id="titre-fin">Partie terminée !</h1>
+      <div id="score-final" class="score-final"></div>
+      <p id="message-resultat" class="message-resultat"></p>
+      <div id="record-fin" class="badge-record"></div>
+      <button class="bouton-principal" type="button" onclick="demarrerQuiz()">Rejouer</button>
+    </section>
+  </main>
+
+  <script>
+    const DUREE_QUESTION = 15;
+    const CLE_RECORD = "quiz_defi_meilleur_score_v1";
+
+    const questions = [
+      {
+        question: "Quelle est la capitale du Burkina Faso ?",
+        choix: ["Bobo-Dioulasso", "Ouagadougou", "Koudougou", "Banfora"],
+        bonneReponse: 1,
+        explication: "Ouagadougou est la capitale administrative et politique du Burkina Faso."
+      },
+      {
+        question: "Quel gaz se forme quand le vinaigre réagit avec le bicarbonate de sodium ?",
+        choix: ["Le dioxygène", "Le dihydrogène", "Le dioxyde de carbone", "Le diazote"],
+        bonneReponse: 2,
+        explication: "La réaction entre le vinaigre et le bicarbonate libère des bulles de dioxyde de carbone (CO₂)."
+      },
+      {
+        question: "Quelle est la solution de l'équation 2x + 4 = 10 ?",
+        choix: ["x = 2", "x = 3", "x = 4", "x = 6"],
+        bonneReponse: 1,
+        explication: "On soustrait 4 : 2x = 6, puis on divise par 2 : x = 3."
+      },
+      {
+        question: "Quel tissu végétal transporte l'eau et les sels minéraux des racines vers les feuilles ?",
+        choix: ["Le phloème", "Le xylème", "L'épiderme", "La cuticule"],
+        bonneReponse: 1,
+        explication: "Le xylème assure la montée de la sève brute vers les feuilles."
+      },
+      {
+        question: "Quelle planète est la plus proche du Soleil ?",
+        choix: ["Vénus", "Mars", "Mercure", "Terre"],
+        bonneReponse: 2,
+        explication: "Mercure est la première planète du système solaire en partant du Soleil."
+      }
+    ];
+
+    let indexQuestionActuelle = 0;
+    let scoreActuel = 0;
+    let tempsRestant = DUREE_QUESTION;
+    let minuteurId = null;
+    let reponseVerrouillee = false;
+
+    const ecranAccueil = document.getElementById("ecran-accueil");
+    const ecranJeu = document.getElementById("ecran-jeu");
+    const ecranFin = document.getElementById("ecran-fin");
+    const compteurQuestion = document.getElementById("compteur-question");
+    const affichageScore = document.getElementById("affichage-score");
+    const chronometre = document.getElementById("chronometre");
+    const texteQuestion = document.getElementById("texte-question");
+    const conteneurChoix = document.getElementById("conteneur-choix");
+    const boiteExplication = document.getElementById("boite-explication");
+    const boutonSuivant = document.getElementById("bouton-suivant");
+    const barreProgression = document.getElementById("barre-progression");
+    const progressionAccessible = document.getElementById("progression-accessible");
+
+    function lireMeilleurScore() {
+      try {
+        const score = Number.parseInt(localStorage.getItem(CLE_RECORD) || "0", 10);
+        return Number.isFinite(score) && score >= 0 ? score : 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    function enregistrerMeilleurScore(score) {
+      try {
+        localStorage.setItem(CLE_RECORD, String(score));
+      } catch {
+        // Le quiz reste jouable si le stockage local est désactivé.
+      }
+    }
+
+    function afficherMeilleurScoreAccueil() {
+      const record = lireMeilleurScore();
+      document.getElementById("meilleur-score-accueil").textContent =
+        `Meilleur score : ${record} ${record > 1 ? "points" : "point"}`;
+    }
+
+    function afficherEcran(ecranActif) {
+      [ecranAccueil, ecranJeu, ecranFin].forEach((ecran) => ecran.classList.add("masque"));
+      ecranActif.classList.remove("masque");
+    }
+
+    function demarrerQuiz() {
+      clearInterval(minuteurId);
+      indexQuestionActuelle = 0;
+      scoreActuel = 0;
+      affichageScore.textContent = "Score : 0";
+      afficherEcran(ecranJeu);
+      afficherQuestion();
+    }
+
+    function afficherQuestion() {
+      clearInterval(minuteurId);
+      reponseVerrouillee = false;
+      const questionActuelle = questions[indexQuestionActuelle];
+
+      compteurQuestion.textContent = `Question ${indexQuestionActuelle + 1} / ${questions.length}`;
+      barreProgression.style.width = `${(indexQuestionActuelle / questions.length) * 100}%`;
+      progressionAccessible.setAttribute("aria-valuemax", String(questions.length));
+      progressionAccessible.setAttribute("aria-valuenow", String(indexQuestionActuelle));
+      texteQuestion.textContent = questionActuelle.question;
+      conteneurChoix.replaceChildren();
+      boiteExplication.textContent = "";
+      boiteExplication.classList.add("masque");
+      boutonSuivant.classList.add("masque");
+      boutonSuivant.textContent = indexQuestionActuelle === questions.length - 1
+        ? "Voir mon résultat"
+        : "Question suivante";
+
+      questionActuelle.choix.forEach((choix, index) => {
+        const bouton = document.createElement("button");
+        bouton.type = "button";
+        bouton.className = "bouton-choix";
+        bouton.textContent = choix;
+        bouton.addEventListener("click", () => verifierReponse(index));
+        conteneurChoix.appendChild(bouton);
+      });
+
+      tempsRestant = DUREE_QUESTION;
+      mettreAJourChronometre();
+      minuteurId = setInterval(() => {
+        tempsRestant -= 1;
+        mettreAJourChronometre();
+        if (tempsRestant <= 0) {
+          terminerTemps();
+        }
+      }, 1000);
+    }
+
+    function mettreAJourChronometre() {
+      chronometre.textContent = `${tempsRestant}s`;
+      chronometre.classList.toggle("urgent", tempsRestant <= 5);
+    }
+
+    function verrouillerChoix(indexChoisi, tempsEcoule = false) {
+      if (reponseVerrouillee) return;
+      reponseVerrouillee = true;
+      clearInterval(minuteurId);
+
+      const questionActuelle = questions[indexQuestionActuelle];
+      const boutons = conteneurChoix.querySelectorAll(".bouton-choix");
+      boutons.forEach((bouton, index) => {
+        bouton.disabled = true;
+        if (index === questionActuelle.bonneReponse) bouton.classList.add("correct");
+        if (!tempsEcoule && index === indexChoisi && index !== questionActuelle.bonneReponse) {
+          bouton.classList.add("incorrect");
+        }
+      });
+
+      const bonneReponse = !tempsEcoule && indexChoisi === questionActuelle.bonneReponse;
+      if (bonneReponse) {
+        scoreActuel += 1;
+        affichageScore.textContent = `Score : ${scoreActuel}`;
+      }
+
+      const resultat = tempsEcoule
+        ? "Temps écoulé !"
+        : bonneReponse
+          ? "Bonne réponse !"
+          : "Pas tout à fait.";
+      boiteExplication.textContent = `${resultat} ${questionActuelle.explication}`;
+      boiteExplication.classList.remove("masque");
+      boutonSuivant.classList.remove("masque");
+      boutonSuivant.focus();
+    }
+
+    function verifierReponse(indexChoisi) {
+      verrouillerChoix(indexChoisi);
+    }
+
+    function terminerTemps() {
+      tempsRestant = 0;
+      mettreAJourChronometre();
+      verrouillerChoix(-1, true);
+    }
+
+    function questionSuivante() {
+      if (!reponseVerrouillee) return;
+      if (indexQuestionActuelle < questions.length - 1) {
+        indexQuestionActuelle += 1;
+        afficherQuestion();
+      } else {
+        afficherResultat();
+      }
+    }
+
+    function afficherResultat() {
+      clearInterval(minuteurId);
+      const ancienRecord = lireMeilleurScore();
+      const nouveauRecord = scoreActuel > ancienRecord;
+      if (nouveauRecord) enregistrerMeilleurScore(scoreActuel);
+
+      document.getElementById("score-final").textContent =
+        `Ton score : ${scoreActuel} / ${questions.length}`;
+      document.getElementById("message-resultat").textContent = scoreActuel === questions.length
+        ? "Incroyable, sans faute ! Tu maîtrises le sujet."
+        : scoreActuel >= 3
+          ? "Très bien joué ! Continue comme ça."
+          : "Bien essayé ! Rejoue pour améliorer ton score.";
+      document.getElementById("record-fin").textContent = nouveauRecord
+        ? `Nouveau record : ${scoreActuel} ${scoreActuel > 1 ? "points" : "point"} !`
+        : `Meilleur score : ${Math.max(ancienRecord, scoreActuel)} ${Math.max(ancienRecord, scoreActuel) > 1 ? "points" : "point"}`;
+      afficherMeilleurScoreAccueil();
+      afficherEcran(ecranFin);
+    }
+
+    afficherMeilleurScoreAccueil();
+  </script>
+</body>
+</html>
